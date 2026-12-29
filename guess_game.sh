@@ -20,13 +20,13 @@ taunts=("Is this all you got?" "My grandma guesses correctly than you do" "Ouch!
 
 #Functions; a block of reusable code
 show_banner() {
-    echo -e "${BLUE}"
-    echo " G G U U E E S S GGGG AA MMM EEEEE"
-    echo " GGG UU UUU EEEE E SSS G A MM EEE"
-    echo " GG UUU E  E   SSS GG    A   MMM  EEEEE"
-    echo " G   UU  EE   EE SS GGG   AAA MM   EE"
-    echo " GG   UUU  EE   SS    G AAA    M EEEEE"
-    echo "   G    UU   E    EE   SSS   GGG   AA   MMM  E"
+    echo -e "${GREEN}"
+    echo " GUESS GAME GUESS GAME GUESS GAME GUESS GAME GUESS GAME GUESS GAME GUESS GAME"
+    echo " NUMBER QUEST NUMBER QUEST NUMBER QUEST NUMBER QUEST NUMBER QUEST NUMBER QUEST NUMBER QUEST"
+    echo " GUESS GAME GUESS GAME GUESS GAME GUESS GAME GUESS GAME GUESS GAME GUESS GAME"
+    echo " NUMBER QUEST NUMBER QUEST NUMBER QUEST NUMBER QUEST NUMBER QUEST NUMBER QUEST NUMBER QUEST"
+    echo " GUESS GAME GUESS GAME GUESS GAME GUESS GAME GUESS GAME GUESS GAME GUESS GAME"
+    echo " NUMBER QUEST NUMBER QUEST NUMBER QUEST NUMBER QUEST NUMBER QUEST NUMBER QUEST NUMBER QUEST"
     echo -e "${NC}"
 }
 
@@ -34,23 +34,23 @@ show_rules() {
     echo ""
     echo " HOW TO PLAY "
     echo "-----------------"
-    echo "1. The computer secretly selects a number from 1-100"
-    echo "2. You have 7 tries to succesfully guess the number"
+    echo "1. The computer secretly selects a number from 1-50"
+    echo "2. You have 5 tries to succesfully guess the number"
     echo "3. After every guess, you hear 'too high' or 'too low' "
     echo "4. Fewer tries transalte to a better score"
     echo ""
 }
 play_round() {
     echo 
-    local secret=$(( RANDOM % 100 + 1 ))       #Random whole number from 1-100
-    local max_attempts=7
+    local secret=$(( RANDOM % 50 + 1 ))       #Random whole number from 1-50
+    local max_attempts=5
     local attempts=0
     local guess
 
     round_won=0
     round_attempts=0
 
-    echo -e "${YELLOW} I AM THINKING OF A NUMBER BETWEEN 1 & 100...${NC}"
+    echo -e "${YELLOW} I AM THINKING OF A NUMBER BETWEEN 1 & 50...${NC}"
 
     while [[ "$attempts" -lt "$max_attempts" ]]; do       #While loops repeats as long as the condition stays true
         echo -n "Tries left: "
